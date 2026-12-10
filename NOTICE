@@ -1,0 +1,22 @@
+quantdesk adapts ideas and some code from Gemini-TradingAgents (https://github.com/51bodila/Gemini-TradingAgents),
+MIT License, in quantdesk/risk/rules.py (hard limits, expected value after costs, Kelly sizing, gap stress, cool-off),
+quantdesk/broker/alpaca_paper.py (Alpaca PAPER bracket orders and the order guard) and quantdesk/score.py (journal
+scoring). The MIT license text of that project:
+
+  MIT License
+
+  Copyright (c) 2026 gemini-tradingagents contributors
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+  documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+  the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+  permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+  the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+  THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+Published research the strategy templates follow: Faber (2007), Moskowitz, Ooi & Pedersen (2012), Jegadeesh &
+Titman (1993), Bernard & Thomas (1989). Deflated Sharpe ratio: Bailey & López de Prado (2014).

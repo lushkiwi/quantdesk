@@ -1,0 +1,29 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local runtime state (journal db, LLM ledger, logs, bar cache, dashboard) and daily reports.
+# Anchored to the repo root so the quantdesk/data package is not caught.
+/data/
+/reports/
+/KILL
+
+# Third-party checkouts and downloads kept locally for reference (see NOTICE for credits)
+/repo/
+/dl/
+
+# Python / tooling
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Logs
+*.log
+
+# OS
+.DS_Store

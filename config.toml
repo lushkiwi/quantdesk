@@ -1,0 +1,47 @@
+# quantdesk settings. Secrets live in .env, never here. The AI cannot change anything in this file.
+
+universe = [
+  # ETFs: broad market, semis, sectors
+  "SPY", "QQQ", "IWM", "DIA", "SMH",
+  "XLK", "XLF", "XLE", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB", "XLRE", "XLC",
+  # Tech and communication
+  "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "AVGO", "TSLA", "ORCL", "NFLX", "AMD", "CRM", "ADBE", "CSCO",
+  "INTC", "QCOM", "TXN", "IBM", "NOW", "INTU", "AMAT", "MU", "LRCX", "KLAC", "ADI", "PANW", "PLTR", "UBER", "ANET",
+  "CRWD", "T", "VZ", "TMUS", "CMCSA", "DIS",
+  # Financials
+  "JPM", "V", "MA", "BAC", "WFC", "GS", "MS", "C", "AXP", "BLK", "SCHW", "SPGI", "PGR", "CB", "BX",
+  # Health care
+  "UNH", "LLY", "JNJ", "ABBV", "MRK", "PFE", "TMO", "ABT", "DHR", "AMGN", "ISRG", "GILD", "BMY", "VRTX", "MDT",
+  "SYK", "BSX",
+  # Consumer
+  "COST", "WMT", "HD", "PG", "KO", "PEP", "MCD", "NKE", "SBUX", "LOW", "TJX", "BKNG", "PM", "MO", "MDLZ", "CL",
+  # Industrials, materials, energy, utilities, real estate
+  "CAT", "DE", "HON", "GE", "RTX", "LMT", "BA", "UNP", "UPS", "ETN", "LIN",
+  "XOM", "CVX", "COP", "EOG", "SLB", "NEE", "SO", "DUK", "PLD", "AMT",
+]
+benchmark = "SPY"
+allow_send = true          # scheduled scans send Alpaca PAPER orders
+
+[roles]
+thesis = { backend = "gemini_api", model = "gemini-4-neon" }   # billed to the Gemini API key
+critic = { backend = "claude_cli", model = "sonnet" }          # claude -p, your Claude plan's limits
+judge  = { backend = "claude_cli", model = "opus" }            # claude -p, your Claude plan's limits
+
+[limits]
+max_risk_pct = 1.0
+max_position_pct = 20.0
+max_open_positions = 5
+max_daily_loss_pct = 2.0
+
+[costs]
+fee_bps = 1.0
+slippage_bps = 5.0
+
+[screen]
+history_years = 10
+min_deflated_sharpe = 0.8     # random-walk test: ~4% of pure-noise series pass at 0.8, ~30% at 0.5
+
+[budget]
+max_usd_per_run = 1.50
+max_usd_per_day = 3.00
+max_ai_candidates_per_run = 6
